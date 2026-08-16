@@ -1,0 +1,6 @@
+# Production dependencies, layered on top of base.txt.
+# No Gunicorn/process-manager layer beyond Uvicorn itself: this build's
+# deployment target is a single Uvicorn process, not a containerized or
+# multi-worker orchestration setup.
+
+-r base.txt

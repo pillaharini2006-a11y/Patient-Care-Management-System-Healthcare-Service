@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+hospital.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+.env
+.streamlit/secrets.toml
+*.log

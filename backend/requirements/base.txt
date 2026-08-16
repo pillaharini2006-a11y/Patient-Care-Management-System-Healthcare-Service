@@ -1,0 +1,39 @@
+# Core runtime dependencies — required in every environment (local, staging, production).
+# No Docker/Redis/AWS packages: this project runs as a plain Python process
+# against a local or self-hosted MySQL instance (see docs/ARCHITECTURE.md
+# deviation note for this build's simplified deployment target).
+
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy==2.0.35
+pymysql==1.1.1
+# Required by PyMySQL to speak MySQL 8's default `caching_sha2_password`
+# auth plugin — without it, connecting to a stock MySQL 8 server fails at
+# authentication even with correct credentials.
+cryptography==43.0.1
+alembic==1.13.3
+pydantic==2.9.2
+pydantic-settings==2.5.2
+email-validator==2.2.0
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-multipart==0.0.9
+structlog==24.4.0
+slowapi==0.1.9
+python-dotenv==1.0.1
+# langchain-core pinned at what pip's resolver actually settles on for this
+# combination (langchain 0.3.7 + langchain-anthropic 0.3.0 need >=0.3.15 and
+# >=0.3.17 respectively) — 0.3.15 alone (an earlier pin here) was infeasible
+# and made `pip install` fail outright; discovered installing this module.
+langchain==0.3.7
+langchain-core==0.3.63
+langchain-anthropic==0.3.0
+langchain-groq==0.2.5
+groq>=0.4.1
+langgraph==0.2.39
+anthropic==0.39.0
+reportlab>=4.0.0
+paddleocr>=2.7.0
+Pillow>=10.0.0
+numpy>=1.24.0
